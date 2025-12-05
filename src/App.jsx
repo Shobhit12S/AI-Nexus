@@ -1,28 +1,54 @@
-import React from "react";
+import React, { useState } from "react";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
-import ResearchForm from "./components/ResearchForm";
-import ResearchList from "./components/ResearchList";
-import ResearchDetail from "./components/ResearchDetail";
+
+import Navbar from "./components/Navbar";
+import Footer from "./components/Footer";
+import GetStarted from "./components/GetStarted";
+import AiChat from "./components/AiChat";
+import Login from "./components/Login";
+import Signup from "./components/Signup";
+import ProtectedRoute from "./components/ProtectedRoute";
 
 function App() {
-  const handleRefresh = () => window.location.reload();
+  const [darkMode, setDarkMode] = useState(false);
 
   return (
     <Router>
-      <div style={{ padding: "20px", fontFamily: "Arial" }}>
-        <h1>AI Research Agent</h1>
-        <Routes>
-          <Route
-            path="/"
-            element={
-              <>
-                <ResearchForm onSubmit={handleRefresh} />
-                <ResearchList />
-              </>
-            }
-          />
-          <Route path="/detail/:id" element={<ResearchDetail />} />
-        </Routes>
+      <div className={darkMode ? "dark" : ""}>
+        <div className="bg-gray-100 dark:bg-gray-900 min-h-screen transition-colors duration-300">
+
+          <Routes>
+            <Route path="/login" element={<Login />} />
+            <Route path="/signup" element={<Signup />} />
+
+            <Route
+              path="/"
+              element={
+                <ProtectedRoute>
+                  <>
+                    <Navbar darkMode={darkMode} setDarkMode={setDarkMode} />
+                    <GetStarted />
+                    <Footer />
+                  </>
+                </ProtectedRoute>
+              }
+            />
+
+            <Route
+              path="/ai"
+              element={
+                <ProtectedRoute>
+                  <>
+                    <Navbar darkMode={darkMode} setDarkMode={setDarkMode} />
+                    <AiChat />
+                    <Footer />
+                  </>
+                </ProtectedRoute>
+              }
+            />
+          </Routes>
+
+        </div>
       </div>
     </Router>
   );
